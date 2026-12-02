@@ -80,7 +80,8 @@ None of this is in code, so it is written down here. The namespace and the signi
 1. **Namespace.** On the [Central Portal](https://central.sonatype.com/), signed in, *Namespaces → Add namespace*
    `cz.insuit`, then add the TXT record it shows to `insuit.cz` and press *Verify*.
 2. **User token.** *Account → Generate User Token*. Its two halves go into the repository secrets
-   `MAVEN_CENTRAL_USERNAME` and `MAVEN_CENTRAL_PASSWORD`; keep a copy in 1Password, the Portal shows it once.
+   `MAVEN_CENTRAL_TOKEN_USERNAME` and `MAVEN_CENTRAL_TOKEN_PASSWORD`; keep a copy in 1Password, the Portal shows it
+   once.
 3. **Signing key**, kept in 1Password, never in a repo:
 
    ```sh
@@ -92,7 +93,8 @@ None of this is in code, so it is written down here. The namespace and the signi
 
    RSA and a primary key that signs, no subkey: Central's
    [GPG page](https://central.sonatype.org/publish/requirements/gpg/) shows RSA and verifies against the primary
-   key only. The token secrets go in the same way: `gh secret set MAVEN_CENTRAL_USERNAME -R landsman/moneta-api-java`.
+   key only. The token secrets go in the same way:
+   `gh secret set MAVEN_CENTRAL_TOKEN_USERNAME -R landsman/moneta-api-java`.
 
 Without the signing key the build still publishes to `~/.m2` (`make publish-local`), unsigned; Central refuses
 an unsigned upload, so a release without the secrets fails at the Portal's validation, before anything is public.
