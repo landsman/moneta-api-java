@@ -60,8 +60,8 @@ waits for the publish and writes the release page, a pre-release while it is 0.x
     git push origin v0.1.0                             # this push starts the release
 
 [release.yml](../.github/workflows/release.yml) then builds, tests, signs and publishes every jar to Maven Central
-(`gh run watch` follows it; the job waits until Central has published them). Once it is green, write the release
-page for the tag, with what changed for a user:
+(`gh run watch` follows it; the job waits until the Portal has validated them, and Central publishes them some minutes
+later). Once it is green, write the release page for the tag, with what changed for a user:
 
     gh release create v0.1.0 --verify-tag --generate-notes     # --prerelease while it is 0.x
 
